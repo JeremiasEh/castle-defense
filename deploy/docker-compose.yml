@@ -20,7 +20,7 @@ services:
       retries: 30
 
   server:
-    image: ${CASTLE_IMAGE:-ghcr.io/tanglemesh/castle-defense}:${CASTLE_VERSION:-latest}
+    image: ${CASTLE_IMAGE:-ghcr.io/jeremiaseh/castle-defense}:${CASTLE_VERSION:-latest}
     restart: unless-stopped
     init: true
     environment:

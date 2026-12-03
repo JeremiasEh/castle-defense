@@ -24,7 +24,7 @@ main() {
   local auth=()
   [ -n "${GITHUB_TOKEN:-}" ] && auth=(-H "Authorization: Bearer ${GITHUB_TOKEN}")
   local body code
-  body=$(curl -sSL -w '\n%{http_code}' "${auth[@]}" "https://api.github.com/repos/${GITHUB_REPO:-tangleMesh/castle-defense}/releases/latest") \
+  body=$(curl -sSL -w '\n%{http_code}' "${auth[@]}" "https://api.github.com/repos/${GITHUB_REPO:-JeremiasEh/castle-defense}/releases/latest") \
     || { log "could not reach GitHub"; exit 0; }
   code="${body##*$'\n'}"
   [ "$code" = 404 ] && { log "no published release yet"; exit 0; }
@@ -34,7 +34,7 @@ main() {
   current="${CASTLE_VERSION:-}"
   if [ "$latest" = "$current" ] && [ "$force" = 0 ]; then exit 0; fi
 
-  image="${CASTLE_IMAGE:-ghcr.io/tanglemesh/castle-defense}:${latest}"
+  image="${CASTLE_IMAGE:-ghcr.io/jeremiaseh/castle-defense}:${latest}"
   # The release workflow may still be building the image: try again next time.
   if ! docker pull -q "$image" >/dev/null 2>&1; then log "image $image not available yet"; exit 0; fi
   log "new release $latest (running ${current:-none})"

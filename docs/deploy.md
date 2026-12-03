@@ -7,7 +7,7 @@ The **live** server runs on the Mac mini (Linux, M1), separate from development.
    │
    ▼
  GitHub Actions (.github/workflows/release.yml)
-   tests → builds the image for arm64 + amd64 → ghcr.io/tanglemesh/castle-defense:vX.Y.Z
+   tests → builds the image for arm64 + amd64 → ghcr.io/jeremiaseh/castle-defense:vX.Y.Z
    │
    ▼
  Mac mini, every 5 min: systemd timer → deploy/update.sh
@@ -102,7 +102,7 @@ The backup container keeps the newest `BACKUP_KEEP` backups (default 12) and del
 On the Mac mini:
 
 ```bash
-git clone https://github.com/tangleMesh/castle-defense.git ~/castle-defense
+git clone https://github.com/JeremiasEh/castle-defense.git ~/castle-defense
 cd ~/castle-defense
 ./deploy/install.sh          # first run: creates deploy/.env and stops
 nano deploy/.env             # fill in S3_BUCKET, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_DEFAULT_REGION
